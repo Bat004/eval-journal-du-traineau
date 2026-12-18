@@ -70,3 +70,35 @@ Le format d'affichage est libre (console, Markdown, JSON). Vérifie ton programm
 ## À rendre
 
 Le lien de ton dépôt, avec : le code, les tests, `README.md`.
+
+---
+
+## Lancer le programme
+
+Prérequis : Java 17 et Maven.
+
+Depuis la racine du projet :
+
+```bash
+mvn test
+mvn package
+java -cp target/classes journaldutraineau.Main
+```
+
+Le programme lit `livraisons.csv` par défaut. Pour utiliser un autre fichier :
+
+```bash
+java -cp target/classes journaldutraineau.Main livraisons-exemple.csv
+```
+
+## Résultat sur le fichier de la nuit
+
+Le rapport calculé pour `livraisons.csv` contient :
+
+- 4 073 livraisons dans la fenêtre et 123 189 cadeaux ;
+- 360 livraisons en avance et 517 en retard ;
+- 47 erreurs : 9 de format, 11 d’horodatage, 14 de code et 13 de cadeaux.
+
+## IA utilisée
+
+Mammouth Code 
