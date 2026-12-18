@@ -8,6 +8,7 @@ __MACOSX/
 .idea/workspace.xml
 .idea/**/workspace.xml
 .vscode/
+.idea
 
 # Fichiers temporaires et journaux
 *.log
