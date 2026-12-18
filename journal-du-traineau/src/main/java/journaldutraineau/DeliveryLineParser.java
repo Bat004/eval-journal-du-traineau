@@ -3,7 +3,6 @@ package journaldutraineau;
 import java.math.BigInteger;
 import java.time.OffsetDateTime;
 import java.time.format.DateTimeParseException;
-import java.util.Optional;
 import java.util.regex.Pattern;
 
 public final class DeliveryLineParser {
@@ -20,6 +19,15 @@ public final class DeliveryLineParser {
     }
 
     public record RejectedLine(ErrorReason reason) implements ParseResult {
+    }
+
+    private sealed interface TimestampResult permits ValidTimestamp, InvalidTimestamp {
+    }
+
+    private record ValidTimestamp(OffsetDateTime timestamp) implements TimestampResult {
+    }
+
+    private record InvalidTimestamp() implements TimestampResult {
     }
 
     public enum ErrorReason {
@@ -44,11 +52,11 @@ public final class DeliveryLineParser {
             return new RejectedLine(ErrorReason.FORMAT);
         }
 
-        Optional<OffsetDateTime> parsedTimestamp = parseTimestamp(fields[0]);
-        if (parsedTimestamp.isEmpty()) {
+        TimestampResult parsedTimestamp = parseTimestamp(fields[0]);
+        if (parsedTimestamp instanceof InvalidTimestamp) {
             return new RejectedLine(ErrorReason.HORODATAGE);
         }
-        OffsetDateTime timestamp = parsedTimestamp.orElseThrow();
+        OffsetDateTime timestamp = ((ValidTimestamp) parsedTimestamp).timestamp();
         if (!SLED_CODE_FORMAT.matcher(fields[1]).matches()) {
             return new RejectedLine(ErrorReason.CODE);
         }
@@ -64,14 +72,14 @@ public final class DeliveryLineParser {
         return new ParsedDelivery(new Delivery(lineNumber, timestamp, fields[1], fields[2], gifts));
     }
 
-    private Optional<OffsetDateTime> parseTimestamp(String value) {
+    private TimestampResult parseTimestamp(String value) {
         if (!TIMESTAMP_FORMAT.matcher(value).matches()) {
-            return Optional.empty();
+            return new InvalidTimestamp();
         }
         try {
-            return Optional.of(OffsetDateTime.parse(value));
+            return new ValidTimestamp(OffsetDateTime.parse(value));
         } catch (DateTimeParseException exception) {
-            return Optional.empty();
+            return new InvalidTimestamp();
         }
     }
 }
