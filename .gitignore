@@ -1,0 +1,37 @@
+# Système
+.DS_Store
+Thumbs.db
+__MACOSX/
+._*
+
+# IDE
+.idea/workspace.xml
+.idea/**/workspace.xml
+.vscode/
+
+# Fichiers temporaires et journaux
+*.log
+*.tmp
+*.swp
+
+# Artefacts de build courants
+node_modules/
+dist/
+build/
+target/
+bin/
+obj/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Couverture de tests
+coverage/
